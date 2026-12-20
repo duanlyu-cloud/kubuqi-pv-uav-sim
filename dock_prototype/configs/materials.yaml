@@ -1,0 +1,69 @@
+# KUBUSH-PV-01 material properties (single source for CAD mass props + Gazebo inertials)
+# --------------------------------------------------------------------------------------
+# data_basis distinguishes:
+#   typical_handbook     - widely published typical value, MUST be replaced by the
+#                          chosen supplier/grade datasheet before design freeze.
+#   supplier_datasheet   - value copied from a named supplier datasheet (record it).
+#   simulation_assumption- placeholder for Gazebo/contact modelling, NOT measured.
+# No value here is a test result. No FEA / IP / field-test claim is made from this file.
+#
+# Mass properties default: volume (from CAD solid) x density below, unless a
+# measured lumped mass+inertia is recorded per component in components.yaml.
+
+materials:
+  structural_steel:
+    description: "Welded frame / brackets (grade TBD, e.g. Q355/S355 class)"
+    density_kg_m3: 7850
+    youngs_modulus_gpa: 200        # typical_handbook
+    poisson_ratio: 0.30
+    data_basis: typical_handbook
+    used_by: [M10_frame, M03_door_drive, M04_landing_pad]
+    notes: "Confirm grade + datasheet before Stage B freeze."
+
+  aluminium_6xxx:
+    description: "Shell panels / enclosures (grade TBD, e.g. 6061/6082 class)"
+    density_kg_m3: 2700
+    youngs_modulus_gpa: 69         # typical_handbook
+    poisson_ratio: 0.33
+    data_basis: typical_handbook
+    used_by: [M05_body_shell, M02_dock_cover]
+    notes: "Sheet thickness and temper TBD in Stage B; 'sheet-metal' look in references."
+
+  rubber_track:
+    description: "Rubber track belt with steel cords (equivalent homogeneous model)"
+    density_kg_m3: 1250            # simulation_assumption (belt+cord+lugs lumped)
+    youngs_modulus_gpa: null       # not a homogeneous solid; do not use for FEA claims
+    data_basis: simulation_assumption
+    used_by: [M11_tracks]
+    notes: "Gazebo uses simplified collision; this is NOT a sand-calibrated track model."
+
+  engineering_plastic:
+    description: "Covers, sensor housings, interior trays (ABS/PC class TBD)"
+    density_kg_m3: 1100            # typical_handbook range midpoint, confirm per part
+    youngs_modulus_gpa: 2.3        # typical_handbook
+    poisson_ratio: 0.35
+    data_basis: typical_handbook
+    used_by: [M06_sensors, M07_computing]
+    notes: "Per-part resin grade recorded in BOM when parts are frozen."
+
+  battery_pack_lfp:
+    description: "48 V traction pack, 150 Ah nameplate (chemistry/cell TBD)"
+    density_kg_m3: null           # use measured lumped mass per pack instead (Stage B)
+    nominal_energy_kwh: 7.2       # 48*150/1000 nameplate ideal; usable DoD TBD
+    data_basis: simulation_assumption
+    used_by: [M09_battery]
+    notes: "Mass/volume to be checked against the 1140 mm between-track bay in Stage B.
+            Do NOT quote cell-level figures until a cell/pack is selected."
+
+  electrical_modules:
+    description: "BMS, motor controllers, DC-DC, Jetson/STM32-class boards (envelope models)"
+    density_kg_m3: null           # modelled as envelope solids with lumped mass per unit
+    data_basis: simulation_assumption
+    used_by: [M07_computing, M08_power]
+    notes: "Envelope-only models per spec: no invented PCB component parameters."
+
+# Simulation-only contact parameters (UNCALIBRATED - flag in every report that uses them)
+contact_assumptions:
+  rubber_on_dry_sand_mu: 0.7       # simulation_assumption, range 0.6-0.9 typical, NOT soil-calibrated
+  steel_on_steel_mu: 0.15
+  note: "Replace with sourced/measured values before any mobility claim."

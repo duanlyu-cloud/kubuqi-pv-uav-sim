@@ -1,0 +1,73 @@
+# KUBUSH-PV-01 unified parameter source (single source of truth)
+# ---------------------------------------------------------------
+# Rule: every CAD / Blender / Gazebo / BOM generator MUST read dimensions
+# from this file. Never hard-code a conflicting value in a script.
+# Any change after Stage A must be recorded in `changelog` below with
+# reason, and CAD, renders, BOM and Gazebo models must be regenerated.
+#
+# Units: CAD = mm, simulation (ROS2/Gazebo) = SI (m, kg, s).
+# Coordinate convention (right-handed, vehicle frame):
+#   +X forward, +Y left, +Z up.
+#   Assembly datum = vehicle centre (see coordinate_system).
+
+第三方:
+  project: KUBUSH-PV-01
+  version: 0.1.0-stageA
+  status: concept_initial_values   # NOT frozen design values
+  last_updated: "2026-12-18"
+
+# --- Top-level design parameters (task spec 013 section 3, verbatim keys) ---
+vehicle_length_mm: 2050
+vehicle_width_mm: 1600
+vehicle_height_mm: 1200
+track_width_mm: 230
+track_contact_length_mm: 1450
+ground_clearance_mm: 220
+landing_pad_length_mm: 1200
+landing_pad_width_mm: 1200
+target_total_mass_kg: 400
+battery_voltage_v: 48
+battery_capacity_ah: 150
+motor_rated_power_kw: 2
+motor_count: 2
+uav_count: 1
+
+coordinate_system:
+  axes: "+X forward / +Y left / +Z up (right-handed)"
+  datum: "vehicle centre; base_footprint origin at ground centre under vehicle centre"
+  base_link_note: "base_link z-offset to be fixed in Stage B/G and recorded here (TBD)"
+  conversion_mm_to_m: 0.001
+
+# --- Derived values (computed from the parameters above; do not edit by hand) ---
+derived:
+  track_center_offset_y_mm: 685          # (1600 - 230) / 2 from vehicle centreline
+  track_inner_width_mm: 1140             # 1600 - 2*230, free width between tracks (battery bay)
+  battery_energy_kwh: 7.2                # 48 V * 150 Ah / 1000 (nameplate, ideal)
+  contact_area_m2: 0.667                 # 2 * 1.450 * 0.230
+  ground_pressure_kpa_at_target_mass: 5.9  # 400*9.81/0.667/1000, PRELIMINARY estimate only
+
+# --- Explicit assumptions (stage A; verify in later stages) ---
+assumptions:
+  - "vehicle_height_mm is measured to the top of the body shell, excluding whip
+     antennas / weather mast tips shown above the roofline in the reference drawing."
+  - "Landing pad is centred on the vehicle centreline (x/y) and sits in the roof
+     opening covered by the M02 doors; exact pad z-height TBD in Stage C."
+  - "Track contact length 1450 mm is the flat ground-contact run, not overall track length."
+
+# --- Open issues / discrepancies found in Stage A audit ---
+open_issues:
+  - id: ISSUE-001
+    item: ground_clearance_mm
+    spec_value: 220
+    drawing_value: 230   # dimension sheet (Gemini_Generated_Image_fada9b89adeb12bb.jpeg) labels 230
+    adopted: 220         # task spec wins for now
+    action: "Confirm intended clearance before Stage B modelling; update changelog."
+  - id: ISSUE-002
+    item: overall track length (front-to-rear) has no dimension in the reference
+          drawing (only contact length 1450 and vehicle length 2050 are given).
+    action: "Derive from track geometry in Stage B and record here."
+
+changelog:
+  - date: "2026-12-18"
+    change: "Stage A initial values copied from task spec 013 section 3."
+    reason: "Establish single parameter source before any modelling."

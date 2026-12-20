@@ -1,0 +1,33 @@
+{
+  "model": "KUBUSH-PV-01_stageC",
+  "blender_version": "5.3.1",
+  "source_dimensions": "configs/dimensions.yaml",
+  "units": "metric metres",
+  "reference_source": "parametric YAML specifications in dock_prototype/configs/",
+  "outputs": {
+    "glb": "dock_prototype/exports/KUBUSH-PV-01_stageC.glb",
+    "preview_png": "dock_prototype/renders/KUBUSH-PV-01_stageC.png"
+  },
+  "features": [
+    "hollow continuous track belts with visible roller train and tread shoes",
+    "bevelled concept hull with service hatches and vents",
+    "two independently animated longitudinal sliding roof covers",
+    "marked 1200 mm landing pad and AprilTag-style simulated markers",
+    "simulation UAV with quad rotors and dual sensor gimbal",
+    "simulated front and pad overview camera housings"
+  ],
+  "animation": {
+    "frame_start": 1,
+    "frame_open": 48,
+    "frame_hold_end": 96,
+    "frame_closed": 120,
+    "sequence": "covers open, simulated UAV lifts, hovers, and lands before covers close"
+  },
+  "assumptions": {
+    "ground_clearance_mm": 220.0,
+    "door_opening_travel_mm": 720,
+    "track_end_radius_mm": 220,
+    "camera_housings_are_simulated": true,
+    "not_manufacturing_geometry": true
+  }
+}

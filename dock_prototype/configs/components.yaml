@@ -1,0 +1,105 @@
+# KUBUSH-PV-01 module registry M01-M12 (mirrors the numbered exploded reference)
+# --------------------------------------------------------------------------------
+# Exploded reference mapping verified 2026-12-18 against
+# Gemini_Generated_Image_f49db4d255d6f235.jpeg (labels 01-12) and
+# Gemini_Generated_Image_554fdbd0f3babfdb.jpeg (open-door hero view).
+# Every module is generated from dimensions.yaml + materials.yaml by the
+# scripts in ../scripts/. mass_kg stays null until Stage B+ CAD volumes exist;
+# the 400 kg figure is a whole-vehicle TARGET (dimensions.yaml), not a sum yet.
+modules:
+  - id: M01
+    name: UAV module
+    path: cad/components/M01_uav
+    stage: C
+    status: planned
+    mass_kg: null
+    contains: [central_body, arm_x4, motor_x4, rotor_x4, landing_gear, dual_camera_gimbal, battery_bay]
+    notes: "Parametric quadcopter equivalent; STEP replacement interface reserved. Rotor envelope must clear M02 doors + M04 pad."
+  - id: M02
+    name: Sealed dock covers (left/right)
+    path: cad/components/M02_dock_cover
+    stage: C
+    status: planned
+    mass_kg: null
+    contains: [left_cover, right_cover, seal, stiffeners, handles, brackets]
+    notes: "Reference shows covers sliding fore-aft on M03 rails (not hinged). Closed state is a hard requirement."
+  - id: M03
+    name: Door drive module
+    path: cad/components/M03_door_drive
+    stage: C
+    status: planned
+    mass_kg: null
+    contains: [linear_rail_LR, slider_x4, leadscrew_or_belt, drive_motor, limit_sensors_x4, brackets]
+    notes: "Real prismatic joint + travel limits; states closed / half / fully open required."
+  - id: M04
+    name: Landing + charging module
+    path: cad/components/M04_landing_pad
+    stage: C
+    status: planned
+    mass_kg: null
+    contains: [pad_1200x1200, H_marking, AprilTag_x4, centring_mechanism, charge_contacts, presence_sensor, brackets]
+    notes: "Centring mechanism must not foul M01 rotors/gear (interference check, Stage E)."
+  - id: M05
+    name: All-weather body shell
+    path: cad/components/M05_body_shell
+    stage: B
+    status: scripted_stageB_unverified
+    mass_kg: null
+    contains: [front_sloped_panel, side_panels, rear_panel, service_doors, seal_flange, bumpers, vent_and_hx_area]
+    notes: "Colours from reference: light grey / graphite black / engineering orange."
+  - id: M06
+    name: Perception + communications
+    path: cad/components/M06_sensors
+    stage: D
+    status: planned
+    mass_kg: null
+    contains: [lidar_3d, stereo_camera, rtk_gnss_dual_antenna, imu, 5g_antennas, weather_station, e_stop, lights_front_rear]
+    notes: "Replaceable envelope models; poses exported for Stage H occlusion check."
+  - id: M07
+    name: Edge computing + low-voltage control
+    path: cad/components/M07_computing
+    stage: D
+    status: planned
+    mass_kg: null
+    contains: [jetson_envelope, stm32_envelope, comm_modules, switch, storage, mounting_plate, cable_routes]
+    notes: "Envelope models only; no invented board-level electronics."
+  - id: M08
+    name: Power distribution + thermal
+    path: cad/components/M08_power
+    stage: D
+    status: planned
+    mass_kg: null
+    contains: [bms, motor_controllers_x2, dcdc, distribution_box, fuses_contactors, radiator, isolated_hx]
+    notes: "Physically segregated from M07 (HV/LV separation)."
+  - id: M09
+    name: Traction battery
+    path: cad/components/M09_battery
+    stage: B
+    status: scripted_stageB_unverified
+    mass_kg: null
+    contains: [pack_envelope, tray, hold_downs, isolators, insulated_enclosure]
+    notes: "Low, centred between tracks (1140 mm bay per dimensions.yaml derived)."
+  - id: M10
+    name: Carrier frame
+    path: cad/components/M10_frame
+    stage: B
+    status: scripted_stageB_unverified
+    mass_kg: null
+    contains: [main_longitudinal_rails, cross_members, dock_mounts, battery_mounts, track_mounts, bumpers, tow_hook, levelling_interface]
+    notes: "Welded steel frame. NO strength claim until FEA is actually run (none planned in 013 scope)."
+  - id: M11
+    name: Track drive + suspension (L/R independent)
+    path: cad/components/M11_tracks
+    stage: B
+    status: scripted_stageB_unverified
+    mass_kg: null
+    contains: [rubber_track, drive_sprocket, idler, road_wheels, return_rollers, swing_arm, suspension, drive_motors_x2, planetary_reducers, tensioner]
+    notes: "Hi-detail visual vs simplified Gazebo collision split required (Stage G)."
+  - id: M12
+    name: Underbody protection
+    path: cad/components/M12_underbody
+    stage: B
+    status: scripted_stageB_unverified
+    mass_kg: null
+    contains: [skid_plate, battery_guard, sand_shedding_area, service_interfaces, brackets]
+    notes: "Removable with maintenance clearance."
